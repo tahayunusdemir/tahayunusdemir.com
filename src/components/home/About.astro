@@ -8,42 +8,60 @@ interface Props {
 }
 const { lang } = Astro.props;
 const p = (path: string) => localizePath(path, lang);
+const tr = lang === "tr";
 ---
 
-<Panel id="about" title={lang === "tr" ? "Hakkımda" : "About"}>
-  <div class="space-y-4 p-4 text-[15px] leading-relaxed text-foreground/90 [&_a]:link-underline [&_strong]:font-medium [&_strong]:text-foreground">
+<Panel id="about">
+  <header class="screen-line-bottom px-4 py-1">
+    <h2 class="sr-only">{tr ? "Hakkımda" : "About"}</h2>
+    <div
+      class="panel-title"
+      aria-hidden="true"
+      data-greeting
+      data-night={tr ? "İyi geceler" : "Good evening"}
+      data-morning={tr ? "Günaydın" : "Good morning"}
+      data-day={tr ? "İyi günler" : "Good afternoon"}
+      data-evening={tr ? "İyi akşamlar" : "Good evening"}
+    >
+      {tr ? "Merhaba" : "Hello"}
+    </div>
+  </header>
+  <ul class="list-disc space-y-2 p-4 pl-8 text-[15px] leading-relaxed text-foreground/90 marker:text-muted-foreground/60 [&_a]:link-underline [&_strong]:font-medium [&_strong]:text-foreground">
     {
-      lang === "tr" ? (
+      tr ? (
         <>
-          <p>
-            Kotlin ve Jetpack Compose ile <strong>Android</strong>, Next.js ve TypeScript ile <strong>full stack web</strong> uygulamaları
-            geliştiriyorum. Ağustos 2026'da film keşfi odaklı sosyal platform <a href="https://cinemention.com" target="_blank" rel="noopener">CineMention</a>'ı
-            kurdum; web uygulaması yayında, Android uygulaması kapalı testte ve ikisini de tek başıma geliştiriyorum.
-          </p>
-          <p>
-            Öncesinde <a href={p("/projects/randevumonline")}>Demiray Software</a>'de randevu ürünü RandevumOnline için WhatsApp ve Instagram üzerinden
-            çalışan mesajlaşma servisini ve konumlu mesai takip sistemini geliştirdim; Bimser'de şirket içi bir Android uygulaması yazdım.
-            Üniversitede TÜBİTAK 2209-A destekli <a href={p("/projects/ayika")}>AYİKA</a> projesini yürüttüm, Erasmus+ döneminde Portekiz'de{" "}
+          <li>Ürünleri uçtan uca geliştiren bir <strong>Android</strong> ve <strong>full stack</strong> geliştiriciyim; Temmuz 2026'da Bilgisayar Mühendisliği'nden mezun oldum.</li>
+          <li>
+            Kurucusu ve tek geliştiricisi olduğum <a href="https://cinemention.com" target="_blank" rel="noopener">CineMention</a> web'de yayında: Next.js ve TypeScript ile web uygulaması,
+            Kotlin ve Jetpack Compose ile modüler Android uygulaması (kapalı testte), ikisine hizmet eden tek Supabase backend'i.
+          </li>
+          <li>
+            Demiray Software stajımda <a href={p("/projects/randevumonline")}>RandevumOnline</a> için uçtan uca şifreli WhatsApp Flows randevu formunu, randevu alan Instagram yapay zekâ asistanını
+            ve konumlu mesai takip sistemini geliştirdim. Üçü de canlıda.
+          </li>
+          <li>
+            TÜBİTAK 2209-A destekli <a href={p("/projects/ayika")}>AYİKA</a> projesini Proje Yürütücüsü olarak tamamladım, Erasmus+ döneminde Portekiz'de{" "}
             <a href={p("/projects/montanha-viva")}>Montanha Viva</a> panelini geliştirdim.
-          </p>
-          <p>Test yazmayı, modüler mimariyi ve otomasyonu seviyorum. Günlük işimde Claude Code kullanıyor, ürettiği kodu testlerle doğruluyorum.</p>
+          </li>
+          <li>Claude Code'u her gün kullanıyorum; ürettiği kodu testlerden geçene kadar kanıtlanmamış sayıyorum.</li>
         </>
       ) : (
         <>
-          <p>
-            I build <strong>Android</strong> apps with Kotlin and Jetpack Compose and <strong>full stack web</strong> apps with Next.js and TypeScript.
-            In August 2026 I founded <a href="https://cinemention.com" target="_blank" rel="noopener">CineMention</a>, a film discovery social platform:
-            the web app is live, the Android app is in closed testing, and I build both on my own.
-          </p>
-          <p>
-            Before that, at <a href={p("/projects/randevumonline")}>Demiray Software</a> I built the WhatsApp and Instagram messaging service and a
-            geofenced attendance system for the booking product RandevumOnline, and at Bimser I wrote an internal Android app. At university I led the
-            TÜBİTAK 2209-A supported <a href={p("/projects/ayika")}>AYİKA</a> project and built the <a href={p("/projects/montanha-viva")}>Montanha Viva</a>{" "}
-            dashboard during Erasmus+ in Portugal.
-          </p>
-          <p>I care about tests, modular architecture and automation. I use Claude Code daily and verify what it writes with tests.</p>
+          <li>I'm an <strong>Android</strong> and <strong>full stack</strong> developer who ships products end to end, and a 2026 Computer Engineering graduate.</li>
+          <li>
+            I'm the founder and sole developer of <a href="https://cinemention.com" target="_blank" rel="noopener">CineMention</a>, live on the web: a Next.js and TypeScript web app, a modular
+            Kotlin and Jetpack Compose Android app in closed testing, and one shared Supabase backend.
+          </li>
+          <li>
+            At Demiray Software I built an end to end encrypted WhatsApp Flows booking form, an Instagram LLM assistant that books appointments and a geofenced attendance system for{" "}
+            <a href={p("/projects/randevumonline")}>RandevumOnline</a>. All three are live.
+          </li>
+          <li>
+            I led the TÜBİTAK 2209-A supported <a href={p("/projects/ayika")}>AYİKA</a> project as Project Leader and built the <a href={p("/projects/montanha-viva")}>Montanha Viva</a> dashboard during Erasmus+ in Portugal.
+          </li>
+          <li>I use Claude Code every day and treat generated code as unproven until tests pass.</li>
         </>
       )
     }
-  </div>
+  </ul>
 </Panel>

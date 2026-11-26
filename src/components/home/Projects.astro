@@ -2,6 +2,7 @@
 import Icon from "@/components/Icon.astro";
 import Panel from "@/components/ui/Panel.astro";
 import type { Lang } from "@/consts";
+import { projectIcons } from "@/data/cv";
 import { t } from "@/i18n/ui";
 import { localizePath } from "@/i18n/utils";
 import { getProjects, splitId } from "@/lib/content";
@@ -16,22 +17,23 @@ const projects = await getProjects(lang);
 ---
 
 <Panel id="projects" title={tr("projects.title")} sup={projects.length}>
-  <div class="px-4">
-    {
-      projects.map((p, i) => {
-        const slug = splitId(p.id).slug;
-        const d = p.data;
-        const primary = d.links.live ?? d.links.repo;
-        return (
-          <details class="group screen-line-bottom py-4 last:after:hidden" open={expanded || i === 0}>
-            <summary class="relative block rounded-lg outline-none before:absolute before:-inset-1 before:-z-10 before:rounded-lg before:transition-colors hover:before:bg-accent-muted">
-              <div class="flex items-start gap-3">
-                <span class="icon-tile mt-0.5">
-                  <Icon name={d.links.live ? "lucide:globe" : d.links.repo ? "lucide:folder-git-2" : "lucide:box"} class="size-3.5" />
-                </span>
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-medium text-balance">{d.title}</h3>
-                  <p class="mt-1 flex flex-wrap items-center gap-2 font-mono text-sm text-muted-foreground">
+  {
+    projects.map((p, i) => {
+      const slug = splitId(p.id).slug;
+      const d = p.data;
+      const primary = d.links.live ?? d.links.repo;
+      const linkLabel = d.links.live ? tr("projects.live") : tr("projects.repo");
+      return (
+        <div class="relative border-b border-line last:border-b-0">
+          <details open={expanded || i === 0}>
+            <summary class="flex items-stretch outline-none transition-colors hover:bg-accent-muted focus-visible:bg-accent-muted">
+              <span class="icon-tile mx-4 self-center">
+                <Icon name={projectIcons[slug] ?? "lucide:box"} class="size-3.5" />
+              </span>
+              <div class="flex min-w-0 flex-1 items-start gap-2 border-l border-dashed border-line p-4">
+                <div class="min-w-0 flex-1 pr-8">
+                  <h3 class="mb-1 leading-snug font-medium text-balance">{d.title}</h3>
+                  <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground tabular-nums">
                     <span>{d.period}</span>
                     {d.status && (
                       <>
@@ -41,22 +43,11 @@ const projects = await getProjects(lang);
                     )}
                   </p>
                 </div>
-                {primary && (
-                  <a
-                    href={primary}
-                    target="_blank"
-                    rel="noopener"
-                    class="relative z-10 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent-muted hover:text-foreground"
-                    aria-label={d.links.live ? tr("projects.live") : tr("projects.repo")}
-                    title={d.links.live ? tr("projects.live") : tr("projects.repo")}
-                  >
-                    <Icon name={d.links.live ? "lucide:arrow-up-right" : "mdi:github"} class="size-4" />
-                  </a>
-                )}
-                <Icon name="lucide:chevron-down" class="chev mt-1.5 size-4 shrink-0 text-muted-foreground" />
+                <Icon name="lucide:chevrons-up-down" class="chev-closed mt-1 size-4 shrink-0 text-muted-foreground" />
+                <Icon name="lucide:chevrons-down-up" class="chev-open mt-1 size-4 shrink-0 text-muted-foreground" />
               </div>
             </summary>
-            <div class="space-y-3 pt-3 pl-9">
+            <div class="space-y-4 border-t border-line p-4">
               <p class="text-[15px] leading-relaxed text-foreground/90">{d.summary}</p>
               <ul class="flex flex-wrap gap-1.5">
                 {d.stack.map((s) => (
@@ -64,13 +55,26 @@ const projects = await getProjects(lang);
                 ))}
               </ul>
               <a href={localizePath(`/projects/${slug}`, lang)} class="inline-flex items-center gap-1 text-sm font-medium link-underline">
-                {lang === "tr" ? "Ayrıntılar" : "Details"}
+                {tr("projects.details")}
                 <Icon name="lucide:arrow-right" class="size-3.5" />
               </a>
             </div>
           </details>
-        );
-      })
-    }
-  </div>
+          {primary && (
+            <a
+              href={primary}
+              target="_blank"
+              rel="noopener"
+              data-project-link
+              data-tip={linkLabel}
+              aria-label={linkLabel}
+              class="absolute top-3.5 right-9 grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon name={d.links.live ? "lucide:arrow-up-right" : "mdi:github"} class="size-4" />
+            </a>
+          )}
+        </div>
+      );
+    })
+  }
 </Panel>

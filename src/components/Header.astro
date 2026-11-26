@@ -26,7 +26,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       class="font-mono text-sm font-medium tracking-tight whitespace-nowrap"
       aria-label={tr("nav.home")}
     >
-      tahayunusdemir<span class="text-muted-foreground">.com</span>
+      tahayunusdemir<span class="text-muted-foreground max-sm:hidden">.com</span>
     </a>
 
     <nav aria-label="Main" class="flex items-center gap-0.5">
@@ -36,7 +36,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
             href={localizePath(item.href, lang)}
             aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
-              "rounded-md px-2.5 py-1 text-sm transition-colors",
+              "rounded-md px-2 py-1 text-sm transition-colors sm:px-2.5",
               isActive(item.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             ]}
           >
@@ -44,7 +44,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
           </a>
         ))
       }
-      <span class="mx-1.5 h-4 w-px bg-line" aria-hidden="true"></span>
+      <span class="mx-1.5 h-4 w-px bg-line max-sm:hidden" aria-hidden="true"></span>
       <a
         href={altHref}
         hreflang={lang === "tr" ? "en" : "tr"}
@@ -68,8 +68,8 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-  btn?.addEventListener("click", () => {
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest?.("[data-theme-toggle]")) return;
     const apply = () => {
       const dark = document.documentElement.classList.toggle("dark");
       try {

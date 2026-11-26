@@ -78,29 +78,32 @@
     hero.addEventListener("pointerleave", () => delete light.dataset.on);
   }
 
-  // Canlı saat
-  document.querySelectorAll<HTMLElement>("[data-clock]").forEach((el) => {
-    const out = el.querySelector<HTMLElement>("[data-clock-time]");
-    if (!out) return;
-    const fmt = new Intl.DateTimeFormat(el.dataset.lang === "tr" ? "tr-TR" : "en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: el.dataset.tz,
-    });
-    const tick = () => (out.textContent = fmt.format(new Date()));
-    tick();
-    setInterval(tick, 15_000);
+  // Saate göre selamlama
+  document.querySelectorAll<HTMLElement>("[data-greeting]").forEach((el) => {
+    const h = new Date().getHours();
+    const d = el.dataset;
+    const text = h < 5 ? d.night : h < 12 ? d.morning : h < 18 ? d.day : d.evening;
+    if (text) el.textContent = text;
   });
 
-  // Dönen kelimeler
-  document.querySelectorAll<HTMLElement>("[data-rotator]").forEach((rot) => {
-    const words = [...rot.children] as HTMLElement[];
-    if (words.length < 2 || reduce) return;
-    let i = 0;
-    setInterval(() => {
-      words[i].classList.remove("is-active");
-      i = (i + 1) % words.length;
-      words[i].classList.add("is-active");
-    }, 2400);
+  // Panoya kopyalama (e-posta)
+  const toast = document.querySelector<HTMLElement>("[data-toast-region]");
+  let toastTimer: number | undefined;
+  document.addEventListener("click", async (e) => {
+    const el = (e.target as Element).closest?.<HTMLElement>("[data-copy]");
+    if (!el) return;
+    const { copy: text, toast: message } = el.dataset;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      return; // izin yok ya da güvenli bağlam değil
+    }
+    if (!toast || !message) return;
+    toast.textContent = message;
+    toast.dataset.visible = "";
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => delete toast.dataset.visible, 1800);
   });
+
 </script>

@@ -23,7 +23,7 @@ const alt = (await hasTranslation("projects", slug, otherLang(lang))) ? localize
 const meta = [
   { label: tr("projects.role"), value: d.role },
   { label: tr("projects.period"), value: d.period },
-  { label: "Status", value: d.status ?? "" },
+  { label: tr("projects.status"), value: d.status ?? "" },
 ];
 ---
 

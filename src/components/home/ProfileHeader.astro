@@ -8,10 +8,8 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const taglines =
-  lang === "tr"
-    ? ["Yazılım Geliştirici", "Android Geliştirici", "Full Stack Web Geliştirici", "CineMention Kurucusu", "Bilgisayar Mühendisi"]
-    : ["Software Developer", "Android Developer", "Full Stack Web Developer", "Founder of CineMention", "Computer Engineer"];
+const role =
+  lang === "tr" ? "Yazılım Geliştirici · Android ve Full Stack Web" : "Software Developer · Android and Full Stack Web";
 ---
 
 <div class="screen-line-bottom grid grid-cols-[auto_1fr] overflow-y-clip">
@@ -28,7 +26,7 @@ const taglines =
           widths={[160, 320]}
           sizes="160px"
           loading="eager"
-          class="block size-full rounded-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
+          class="block size-full rounded-full object-cover"
         />
         <div class="pointer-events-none absolute inset-0 rounded-full ring-1 ring-foreground/15 ring-inset"></div>
       </div>
@@ -38,14 +36,12 @@ const taglines =
   <div class="flex min-w-0 flex-col">
     <div class="mt-auto border-t border-line">
       <div class="blur-in flex items-center gap-2 pl-4" style="--i:1">
-        <h1 class="-translate-y-px py-1 text-[1.75rem]/tight font-medium tracking-tight min-[24rem]:text-[2rem]/tight">
+        <h1 class="-translate-y-px py-1 text-[1.625rem]/tight font-medium tracking-tight sm:text-[2rem]/tight">
           {SITE.name}
         </h1>
       </div>
       <div class="blur-in flex h-9 items-center border-t border-line pl-4 font-mono text-sm text-muted-foreground" style="--i:2">
-        <span class="rotator" data-rotator aria-label={taglines.join(", ")}>
-          {taglines.map((tl, i) => <span class:list={[i === 0 && "is-active"]} aria-hidden="true">{tl}</span>)}
-        </span>
+        {role}
       </div>
     </div>
   </div>

@@ -5,59 +5,121 @@ import Separator from "@/components/ui/Separator.astro";
 import type { Lang } from "@/consts";
 import { certifications, education } from "@/data/cv";
 import { t } from "@/i18n/ui";
-import { formatMonth } from "@/i18n/utils";
+import { formatDate, formatMonth, localizePath } from "@/i18n/utils";
 
 interface Props {
   lang: Lang;
+  expanded?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, expanded = false } = Astro.props;
 const tr = t(lang);
+const meta = "flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground tabular-nums";
+const bar = "h-3.5 w-px bg-line";
 ---
 
 <Panel id="education" title={tr("cv.education")}>
-  <ul class="px-4">
+  <div class="space-y-4 p-4">
     {
-      education.map((e) => (
-        <li class="screen-line-bottom flex gap-3 py-4 last:after:hidden">
-          <span class="icon-tile mt-0.5">
-            <Icon name="lucide:graduation-cap" class="size-3.5" />
-          </span>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <h3 class="font-medium">{e.institution[lang]}</h3>
-              <p class="shrink-0 font-mono text-sm text-muted-foreground tabular-nums">
-                {formatMonth(e.start, lang, tr("cv.present"))} — {formatMonth(e.end, lang, tr("cv.present"))}
-              </p>
+      education.map((e) => {
+        const head = (
+          <>
+            <div class="relative z-1 mb-1 flex items-start gap-3">
+              <span class="icon-tile">
+                <Icon name="lucide:graduation-cap" class="size-3.5" />
+              </span>
+              <h3 class="flex-1 font-medium text-balance">{e.institution[lang]}</h3>
+              {e.note && (
+                <>
+                  <Icon name="lucide:chevrons-up-down" class="chev-closed mt-1 size-4 shrink-0 text-muted-foreground" />
+                  <Icon name="lucide:chevrons-down-up" class="chev-open mt-1 size-4 shrink-0 text-muted-foreground" />
+                </>
+              )}
             </div>
-            <p class="mt-1 text-sm text-muted-foreground">
-              {e.area[lang]} · {e.location[lang]}
+            <p class:list={[meta, "relative z-1"]}>
+              <span>{formatMonth(e.start, lang, tr("cv.present"))} <span class="font-mono">—</span> {formatMonth(e.end, lang, tr("cv.present"))}</span>
+              <span class={bar} aria-hidden="true" />
+              <span>{e.degree[lang]}</span>
+              <span class={bar} aria-hidden="true" />
+              <span>{e.field[lang]}</span>
+              <span class={bar} aria-hidden="true" />
+              <span>{e.location[lang]}</span>
             </p>
+          </>
+        );
+        return (
+          <div class="group/edu relative before:absolute before:left-3 before:h-full before:w-px before:bg-border">
+            <span class="pointer-events-none absolute bottom-0 left-3 hidden size-4 bg-background group-last/edu:flex" aria-hidden="true">
+              <span class="size-full -translate-y-2.25 rounded-bl-sm border-b border-l border-border" />
+            </span>
+            {e.note ? (
+              <details open={expanded}>
+                <summary class="relative block outline-none before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:rounded-lg before:transition-colors hover:before:bg-accent-muted focus-visible:before:ring-2 focus-visible:before:ring-foreground/20">
+                  {head}
+                </summary>
+                <div class="space-y-3 pt-3 pb-1 pl-9">
+                  <p class="text-[15px] leading-relaxed text-foreground/90">{e.note[lang]}</p>
+                  {e.project && (
+                    <a href={localizePath(`/projects/${e.project}`, lang)} class="inline-flex items-center gap-1 text-sm font-medium link-underline">
+                      {tr("projects.details")}
+                      <Icon name="lucide:arrow-right" class="size-3.5" />
+                    </a>
+                  )}
+                </div>
+              </details>
+            ) : (
+              <div class="relative">{head}</div>
+            )}
+            {e.courses && (
+              <ul class="flex flex-wrap gap-1.5 pt-3 pl-9">
+                {e.courses[lang].map((c) => (
+                  <li class="tag">{c}</li>
+                ))}
+              </ul>
+            )}
           </div>
-        </li>
-      ))
+        );
+      })
     }
-  </ul>
+  </div>
 </Panel>
 
 <Separator />
 
 <Panel id="certifications" title={tr("cv.certifications")}>
-  <ul class="px-4">
-    {
-      certifications.map((c) => {
-        const [head, ...rest] = c[lang].split(": ");
-        return (
-          <li class="flex gap-3 py-4">
-            <span class="icon-tile mt-0.5">
-              <Icon name="lucide:award" class="size-3.5" />
-            </span>
-            <div>
-              <h3 class="font-medium">{head}</h3>
-              <p class="mt-1 text-sm text-muted-foreground">{rest.join(": ")}</p>
+  {
+    certifications.map((c) => (
+      <details class="border-b border-line last:border-b-0" open={expanded}>
+        <summary class="flex items-stretch outline-none transition-colors hover:bg-accent-muted focus-visible:bg-accent-muted">
+          <span class="icon-tile mx-4 self-center">
+            <Icon name="lucide:award" class="size-3.5" />
+          </span>
+          <div class="flex min-w-0 flex-1 items-start gap-2 border-l border-dashed border-line p-4">
+            <div class="min-w-0 flex-1">
+              <h3 class="mb-1 leading-snug font-medium text-balance">{c.title}</h3>
+              <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground tabular-nums">
+                <span class="tag">{tr("cv.certificate")}</span>
+                <span>@{c.issuer}</span>
+                <span class={bar} aria-hidden="true" />
+                <span>{formatMonth(c.date, lang, "")}</span>
+                <span class={bar} aria-hidden="true" />
+                <span>{c.format[lang]}</span>
+              </p>
             </div>
-          </li>
-        );
-      })
-    }
-  </ul>
+            <Icon name="lucide:chevrons-up-down" class="chev-closed mt-1 size-4 shrink-0 text-muted-foreground" />
+            <Icon name="lucide:chevrons-down-up" class="chev-open mt-1 size-4 shrink-0 text-muted-foreground" />
+          </div>
+        </summary>
+        <ul class="border-t border-line p-4 text-[15px]">
+          {c.modules.map((m) => (
+            <li class="flex items-baseline justify-between gap-4 py-1">
+              <span>{m.name[lang]}</span>
+              <time datetime={m.date} class="shrink-0 text-sm text-muted-foreground tabular-nums">
+                {formatDate(new Date(`${m.date}T00:00:00Z`), lang, { month: "short" })}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))
+  }
 </Panel>

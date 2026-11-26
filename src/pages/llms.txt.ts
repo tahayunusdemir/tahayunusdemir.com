@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { SITE } from "@/consts";
-import { experience, summary } from "@/data/cv";
+import { education, experience, spokenLanguages, stack, summary } from "@/data/cv";
 import { getProjects, splitId } from "@/lib/content";
 
 // LLM'ler ve yapay zekâ arama motorları için sitenin kısa, makine okunur özeti (llmstxt.org).
@@ -25,6 +25,15 @@ ${experience.map((e) => `- ${e.company}: ${e.position.en} (${e.start} to ${e.end
 ## Projects
 
 ${projects.map((p) => `- [${p.data.title}](${SITE.url}/en/projects/${splitId(p.id).slug}/): ${p.data.summary}`).join("\n")}
+
+## Education
+
+${education.map((e) => `- ${e.institution.en}: ${e.degree.en}, ${e.field.en} (${e.start} to ${e.end})`).join("\n")}
+
+## Skills
+
+${stack.map((g) => `- ${g.label.en}: ${g.items.map((i) => i.name).join(", ")}`).join("\n")}
+- Spoken languages: ${spokenLanguages.en}
 
 The site is also available in Turkish at ${SITE.url}/.
 `;

@@ -2,52 +2,54 @@
 import Icon from "@/components/Icon.astro";
 import Panel from "@/components/ui/Panel.astro";
 import type { Lang } from "@/consts";
+import { spokenLanguages, stack } from "@/data/cv";
+import { t } from "@/i18n/ui";
 
 interface Props {
   lang: Lang;
+  /** Konuşulan dilleri de göster (CV sayfası). */
+  showLanguages?: boolean;
 }
-const { lang } = Astro.props;
-
-const items = [
-  ["si:kotlin", "Kotlin"],
-  ["si:android", "Android"],
-  ["si:jetpackcompose", "Jetpack Compose"],
-  ["si:typescript", "TypeScript"],
-  ["si:nextdotjs", "Next.js"],
-  ["si:react", "React"],
-  ["si:tailwindcss", "Tailwind CSS"],
-  ["si:supabase", "Supabase"],
-  ["si:postgresql", "PostgreSQL"],
-  ["si:python", "Python"],
-  ["si:fastapi", "FastAPI"],
-  ["si:django", "Django"],
-  ["si:mongodb", "MongoDB"],
-  ["si:redis", "Redis"],
-  ["si:flutter", "Flutter"],
-  ["si:dart", "Dart"],
-  ["si:firebase", "Firebase"],
-  ["si:docker", "Docker"],
-  ["si:githubactions", "GitHub Actions"],
-  ["si:figma", "Figma"],
-] as const;
+const { lang, showLanguages = false } = Astro.props;
+const tr = t(lang);
+const row = "grid items-start gap-y-2 border-b border-line py-4 last:border-b-0 sm:grid-cols-[12rem_1fr]";
+const number = "mr-1.5 font-mono text-muted-foreground/80 select-none";
 ---
 
 <Panel id="stack" title={lang === "tr" ? "Teknolojiler" : "Stack"}>
-  <ul class="flex flex-wrap gap-4 p-4">
+  <div class="relative">
+    <div class="pointer-events-none absolute inset-y-0 left-48 -z-1 w-px border-r border-dashed border-line max-sm:hidden" aria-hidden="true"></div>
     {
-      items.map(([icon, label]) => (
-        <li class="group relative">
-          <span
-            class="grid size-10 place-items-center rounded-lg text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-muted hover:text-foreground"
-            title={label}
-          >
-            <Icon name={icon} class="size-6" label={label} />
-          </span>
-          <span class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded-md bg-foreground px-2 py-0.5 text-xs whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100">
-            {label}
-          </span>
-        </li>
-      ))
+      stack.map((group, i) => {
+        const id = `stack-${i + 1}`;
+        return (
+          <div class={row}>
+            <div id={id} class="pl-4 text-sm/6">
+              <span class={number} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              {group.label[lang]}
+            </div>
+            <ul aria-labelledby={id} class="flex flex-wrap gap-1.5 px-4">
+              {group.items.map((item) => (
+                <li class="pill">
+                  {item.icon && <Icon name={item.icon} class="size-3.5 shrink-0 text-muted-foreground" />}
+                  {item.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })
     }
-  </ul>
+    {
+      showLanguages && (
+        <div class={row}>
+          <div class="pl-4 text-sm/6">
+            <span class={number} aria-hidden="true">{String(stack.length + 1).padStart(2, "0")}</span>
+            {tr("cv.languages")}
+          </div>
+          <p class="px-4 text-sm/6 text-muted-foreground">{spokenLanguages[lang]}</p>
+        </div>
+      )
+    }
+  </div>
 </Panel>

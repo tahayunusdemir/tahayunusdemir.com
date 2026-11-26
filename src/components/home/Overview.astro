@@ -9,40 +9,54 @@ interface Props {
 }
 const { lang } = Astro.props;
 const tr = lang === "tr";
-
-const items: { icon: string; text: string; href?: string; clock?: boolean }[] = [
-  { icon: "lucide:code-xml", text: tr ? "Yazılım Geliştirici · Android ve Full Stack Web" : "Software Developer · Android and Full Stack Web" },
-  { icon: "lucide:briefcase-business", text: tr ? "Kurucu @CineMention" : "Founder @CineMention", href: "https://cinemention.com" },
-  { icon: "lucide:graduation-cap", text: education[0].institution[lang] },
-  { icon: "lucide:map-pin", text: "Ankara, Türkiye" },
-  { icon: "lucide:clock", text: "", clock: true },
-  { icon: "lucide:mail", text: SITE.email, href: `mailto:${SITE.email}` },
-];
+const place = "Ankara, Türkiye";
+const row = "blur-in flex min-w-0 items-center gap-3";
 ---
 
 <Panel reveal={false}>
   <h2 class="sr-only">{tr ? "Genel bakış" : "Overview"}</h2>
-  <ul class="grid gap-x-4 gap-y-2.5 p-4 font-mono text-sm sm:grid-cols-2">
-    {
-      items.map((it, i) => (
-        <li class="blur-in flex min-w-0 items-center gap-3" style={`--i:${i + 3}`}>
-          <span class="icon-tile">
-            <Icon name={it.icon} class="size-3.5" />
-          </span>
-          {it.clock ? (
-            <span class="truncate" data-clock data-tz="Europe/Istanbul" data-lang={lang}>
-              <span data-clock-time>--:--</span>
-              <span class="text-muted-foreground"> // {tr ? "Türkiye saati" : "Türkiye time"}</span>
-            </span>
-          ) : it.href ? (
-            <a href={it.href} class="link-underline truncate" {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-              {it.text}
-            </a>
-          ) : (
-            <span class="truncate">{it.text}</span>
-          )}
+  <div class="relative space-y-2.5 p-4 font-mono text-sm">
+    <ul class="space-y-2.5">
+      <li class={row} style="--i:4">
+        <span class="icon-tile"><Icon name="lucide:lightbulb" class="size-3.5" /></span>
+        <span>
+          {tr ? "Kurucu" : "Founder"} @<a href="#experience-cinemention" class="link-underline font-medium">CineMention</a>
+        </span>
+      </li>
+      <li class={row} style="--i:5">
+        <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
+          <span class="absolute size-2.5 animate-ping rounded-full bg-info opacity-50"></span>
+          <span class="relative size-2 rounded-full bg-info"></span>
+        </span>
+        <span>{tr ? "Android ve full stack rollerine açığım · Ankara, İstanbul, uzaktan" : "Open to Android and full stack roles · Ankara, Istanbul, remote"}</span>
+      </li>
+    </ul>
+
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-2.25 border-r border-dashed border-line max-sm:hidden" aria-hidden="true"></div>
+      <ul class="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+        <li class={row} style="--i:6">
+          <span class="icon-tile"><Icon name="lucide:graduation-cap" class="size-3.5" /></span>
+          <span class="truncate">{education[0].institution[lang]}</span>
         </li>
-      ))
-    }
-  </ul>
+        <li class={row} style="--i:7">
+          <span class="icon-tile"><Icon name="lucide:map-pin" class="size-3.5" /></span>
+          <span class="truncate">{place}</span>
+        </li>
+        <li class:list={[row, "group"]} style="--i:9" data-email-row>
+          <span class="icon-tile"><Icon name="lucide:mail" class="size-3.5" /></span>
+          <a class="link-underline truncate" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <button
+            type="button"
+            data-copy={SITE.email}
+            data-toast={tr ? "E-posta kopyalandı" : "Email copied"}
+            aria-label={tr ? "E-postayı kopyala" : "Copy email"}
+            class="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-accent-muted focus-visible:opacity-100 pointer-coarse:opacity-100"
+          >
+            <Icon name="lucide:copy" class="size-3.5" />
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
 </Panel>

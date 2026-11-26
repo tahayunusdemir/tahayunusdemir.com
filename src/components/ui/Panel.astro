@@ -1,4 +1,8 @@
 ---
+import Icon from "@/components/Icon.astro";
+import { t } from "@/i18n/ui";
+import { getLangFromUrl } from "@/i18n/utils";
+
 interface Props {
   id?: string;
   title?: string;
@@ -7,15 +11,16 @@ interface Props {
   reveal?: boolean;
 }
 const { id, title, sup, class: className, reveal = true } = Astro.props;
+const tr = t(getLangFromUrl(Astro.url));
 ---
 
 <section id={id} class:list={["screen-line-top screen-line-bottom scroll-mt-16", reveal && "reveal", className]} aria-labelledby={title && id ? `${id}-title` : undefined}>
   {
     title && (
       <header class="screen-line-bottom px-4 py-1">
-        <h2 id={id ? `${id}-title` : undefined} class="panel-title">
-          {title}
-          {sup !== undefined && <sup class="top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground">{sup}</sup>}
+        <h2 class="panel-title group/panel-title">
+          {id ? <a id={`${id}-title`} href={`#${id}`}>{title}</a> : title}
+          {sup !== undefined && <sup class="top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground">({sup})</sup>}
         </h2>
         <slot name="description" />
       </header>

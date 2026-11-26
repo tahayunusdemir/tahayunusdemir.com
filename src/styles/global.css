@@ -142,7 +142,19 @@
     @apply inline-flex items-center rounded-md border border-line bg-muted/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground;
   }
   .icon-tile {
-    @apply grid size-6 shrink-0 place-items-center rounded-md border border-line bg-muted text-muted-foreground;
+    @apply grid size-6 shrink-0 place-items-center rounded-md border border-muted-foreground/15 bg-muted text-muted-foreground ring-1 ring-border/50 ring-offset-1 ring-offset-background;
+  }
+  .pill {
+    @apply inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2 font-mono text-xs text-foreground;
+  }
+  .btn-icon {
+    @apply relative grid size-9 place-items-center rounded-lg border border-line bg-background text-foreground/80 transition-colors hover:bg-accent-muted;
+  }
+  .toast {
+    @apply pointer-events-none invisible fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-2 rounded-lg bg-foreground px-3 py-1.5 text-sm text-background opacity-0 transition-all duration-200;
+  }
+  .toast[data-visible] {
+    @apply visible translate-y-0 opacity-100;
   }
   .btn-primary,
   .btn-outline {
@@ -193,10 +205,6 @@ html.dark .astro-code span {
   from { opacity: 0; filter: blur(8px); transform: translateY(10px); }
   to { opacity: 1; filter: blur(0); transform: none; }
 }
-@keyframes word-in {
-  from { opacity: 0; transform: translateY(70%); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
@@ -233,11 +241,6 @@ html:not(.js) .reveal {
   filter: none;
 }
 
-/* Dönen satır (tagline) */
-.rotator { position: relative; display: block; overflow: hidden; }
-.rotator > span { position: absolute; inset: 0 auto auto 0; opacity: 0; white-space: nowrap; pointer-events: none; }
-.rotator > span.is-active { position: relative; opacity: 1; animation: word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
 /* Kapak çizimi */
 .draw :is(path, rect, line, circle) {
   stroke-dasharray: 900;
@@ -251,8 +254,30 @@ html:not(.js) .reveal {
 /* Açılır kapanır (details) */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details .chev { transition: transform 0.2s; }
-details[open] .chev { transform: rotate(180deg); }
+details > summary .chev-open { display: none; }
+details[open] > summary .chev-open { display: block; }
+details[open] > summary .chev-closed { display: none; }
+
+/* İpucu baloncuğu */
+@media (hover: hover) {
+  [data-tip]:hover::after,
+  [data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 20;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
 :root { interpolate-size: allow-keywords; }
 details::details-content {
   block-size: 0;
@@ -261,16 +286,9 @@ details::details-content {
 }
 details[open]::details-content { block-size: auto; }
 
-/* Katkı ızgarası */
-.contrib rect[data-l="0"] { fill: color-mix(in oklab, var(--foreground) 6%, transparent); }
-.contrib rect[data-l="1"] { fill: color-mix(in oklab, var(--foreground) 25%, transparent); }
-.contrib rect[data-l="2"] { fill: color-mix(in oklab, var(--foreground) 45%, transparent); }
-.contrib rect[data-l="3"] { fill: color-mix(in oklab, var(--foreground) 70%, transparent); }
-.contrib rect[data-l="4"] { fill: var(--foreground); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blur-in, .rotator > span.is-active, .float, .caret { animation: none; }
+  .blur-in, .float, .caret { animation: none; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .draw :is(path, rect, line, circle) { animation: none; stroke-dashoffset: 0; }
 }

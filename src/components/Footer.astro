@@ -10,6 +10,7 @@ const { lang } = Astro.props;
 const tr = t(lang);
 const year = new Date().getFullYear();
 
+
 const socials = [
   { href: SITE.github, label: "GitHub", icon: "mdi:github" },
   { href: SITE.linkedin, label: "LinkedIn", icon: "mdi:linkedin" },
@@ -18,32 +19,30 @@ const socials = [
 ---
 
 <footer class="mt-16">
-  <div class="stripe-divider" aria-hidden="true"></div>
-  <div class="screen-line-top screen-line-bottom flex flex-col gap-3 px-4 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <p>© {year} {SITE.name}</p>
-      <p class="mt-0.5">
-        {tr("footer.built")}{" "}
-        <a href={SITE.repo} class="link-underline hover:text-foreground">{tr("footer.source")}</a>
-      </p>
-    </div>
-    <ul class="flex items-center gap-1">
+  <div class="screen-line-top screen-line-bottom">
+    <div class="stripe-divider h-12" aria-hidden="true"></div>
+  </div>
+
+  <div class="screen-line-top screen-line-bottom flex">
+    <ul class="mx-auto flex items-center border-x border-line bg-background">
       {
-        socials.map((s) => (
-          <li>
+        socials.map((s, i) => (
+          <li class:list={[i > 0 && "border-l border-line"]}>
             <a
               href={s.href}
               aria-label={s.label}
               title={s.label}
-              class="grid size-9 place-items-center rounded-md transition-colors hover:bg-accent-muted hover:text-foreground"
+              class="grid h-11 w-12 place-items-center text-muted-foreground transition-colors hover:text-foreground"
               {...(s.href.startsWith("http") ? { rel: "me noopener", target: "_blank" } : {})}
             >
-              <Icon name={s.icon} class="size-[18px]" />
+              <Icon name={s.icon} class="size-4" />
             </a>
           </li>
         ))
       }
     </ul>
   </div>
-  <div class="h-8" aria-hidden="true"></div>
+  <p class="py-5 text-center font-mono text-xs text-muted-foreground">
+    © {year} {SITE.name} · <a class="link-underline" href={SITE.repo} target="_blank" rel="noopener">{tr("footer.source")}</a>
+  </p>
 </footer>

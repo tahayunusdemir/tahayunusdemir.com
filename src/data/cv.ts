@@ -7,14 +7,18 @@ type L = Record<Lang, string>;
 type LList = Record<Lang, string[]>;
 
 export interface Experience {
+  id: string; // #experience-<id> bağlantısı
   company: string;
   url?: string;
+  icon: string;
   position: L;
+  type?: L; // Staj vb.; TR CV ile uyumlu olarak TR'de "Zorunlu staj"
   location: L;
   start: string; // YYYY-MM
   end: string | null; // null = devam ediyor
   highlights: LList;
   stack: string[];
+  project?: string; // ilgili proje sayfasının slug'ı
 }
 
 export interface CvProject {
@@ -34,8 +38,11 @@ export const summary: L = {
 
 export const experience: Experience[] = [
   {
+    id: "cinemention",
     company: "CineMention",
     url: "https://cinemention.com",
+    icon: "lucide:clapperboard",
+    project: "cinemention",
     position: { tr: "Kurucu ve Yazılım Geliştirici", en: "Founder and Software Developer" },
     location: { tr: "Uzaktan", en: "Remote" },
     start: "2026-08",
@@ -57,8 +64,12 @@ export const experience: Experience[] = [
     stack: ["Kotlin", "Jetpack Compose", "Hilt", "Next.js", "TypeScript", "Supabase", "PostgreSQL"],
   },
   {
+    id: "demiray",
     company: "Demiray Software",
+    icon: "lucide:calendar-check-2",
+    project: "randevumonline",
     position: { tr: "Yazılım Stajyeri", en: "Software Intern" },
+    type: { tr: "Zorunlu staj", en: "Internship" },
     location: { tr: "Kütahya Tasarım Teknokent", en: "Kütahya, Türkiye" },
     start: "2026-04",
     end: "2026-06",
@@ -70,17 +81,20 @@ export const experience: Experience[] = [
         "RandevumOnline'da canlıda olan konumlu mesai takip sistemini oluşturdum: haritada iş alanı tanımlanan Next.js paneli, ön plan servisiyle konum gönderen Kotlin ve Jetpack Compose uygulaması, anlık bildirimler.",
       ],
       en: [
-        "Built a multi tenant messaging service (Python, FastAPI, MongoDB) for the booking product RandevumOnline that takes appointments over WhatsApp through a 6 screen, end to end encrypted WhatsApp Flows form.",
+        "Built a multi tenant messaging service (Python, FastAPI, MongoDB), live in the booking product RandevumOnline, that takes appointments through a 6 screen, end to end encrypted WhatsApp Flows form.",
         "Wrote the availability engine that computes open slots from working hours, staff leave, bookings and rooms.",
         "Added an Instagram DM assistant (Groq, tool calling) that answers from business data, books appointments and hands off to staff.",
-        "Developed a geofenced attendance system with a Next.js map panel, a Kotlin and Jetpack Compose app reporting location from a foreground service, and push alerts on status changes.",
+        "Developed a geofenced attendance system, live in RandevumOnline, with a Next.js map panel, a Kotlin and Jetpack Compose app reporting location from a foreground service, and push alerts.",
       ],
     },
     stack: ["Python", "FastAPI", "MongoDB", "Next.js", "Kotlin", "Jetpack Compose"],
   },
   {
+    id: "bimser",
     company: "Bimser",
+    icon: "lucide:building-2",
     position: { tr: "Android Geliştirici Stajyeri", en: "Android Developer Intern" },
+    type: { tr: "Zorunlu staj", en: "Internship" },
     location: { tr: "Kocaeli Üniversitesi Teknopark", en: "Kocaeli University Technopark" },
     start: "2024-08",
     end: "2024-09",
@@ -144,52 +158,142 @@ export const cvProjects: CvProject[] = [
   },
 ];
 
-export const education = [
+export interface Education {
+  institution: L;
+  degree: L;
+  field: L;
+  location: L;
+  start: string;
+  end: string;
+  note?: L;
+  courses?: LList;
+  project?: string;
+}
+
+export const education: Education[] = [
   {
     institution: { tr: "Kütahya Dumlupınar Üniversitesi", en: "Kütahya Dumlupınar University" },
-    area: { tr: "Bilgisayar Mühendisliği, Lisans", en: "B.Sc. in Computer Engineering" },
+    degree: { tr: "Lisans", en: "B.Sc." },
+    field: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" },
     location: { tr: "Kütahya", en: "Kütahya, Türkiye" },
     start: "2022-09",
     end: "2026-07",
   },
   {
     institution: { tr: "Universidade da Beira Interior", en: "Universidade da Beira Interior" },
-    area: {
-      tr: "Erasmus+ değişim dönemi, Bilgisayar Mühendisliği (30 ECTS)",
-      en: "Erasmus+ Exchange, Informatics Engineering (30 ECTS)",
-    },
+    degree: { tr: "Erasmus+", en: "Erasmus+ Exchange" },
+    field: { tr: "Bilgisayar Mühendisliği", en: "Informatics Engineering" },
     location: { tr: "Covilhã, Portekiz", en: "Covilhã, Portugal" },
     start: "2025-02",
     end: "2025-07",
+    note: {
+      tr: "Portekiz'de 5 ders ve 30 ECTS'lik bir dönem. Proje dersi kapsamında Montanha Viva panelini geliştirdim, teknik rapor yazıp jüri önünde savundum.",
+      en: "One semester in Portugal, 5 courses and 30 ECTS. In the Project course I built the Montanha Viva dashboard, wrote a technical report and defended it before a jury.",
+    },
+    courses: {
+      tr: ["Web Programlama", "İnsan Bilgisayar Etkileşimi", "Bilgi Güvenliği", "Dağıtık Sistemler", "Proje"],
+      en: ["Web Programming", "Human-Computer Interaction", "Information Security", "Distributed Systems", "Project"],
+    },
+    project: "montanha-viva",
   },
 ];
 
-export const certifications: L[] = [
+// Modül adları ve tarihleri sertifika belgelerindeki gibidir.
+export const certifications = [
   {
-    tr: "TÜBİTAK BİLGEM YTE Bootcamp 2023 (Çevrim içi, Ekim 2023): Java, Spring, Mikroservis Mimarileri, Kullanıcı Deneyimi, Figma ile Mock-Up",
-    en: "TÜBİTAK BİLGEM YTE Bootcamp 2023 (Online, Oct 2023): Java, Spring, Microservice Architectures, User Experience, Mock-Up Design with Figma",
+    title: "TÜBİTAK BİLGEM YTE Bootcamp 2023",
+    issuer: "TÜBİTAK BİLGEM",
+    format: { tr: "Çevrim içi", en: "Online" },
+    date: "2023-10",
+    modules: [
+      { name: { tr: "Kullanıcı Deneyimi ve Kullanılabilirlik", en: "User Experience and Usability" }, date: "2023-10-03" },
+      { name: { tr: "Figma ile Mock-Up", en: "Mock-Up Design with Figma" }, date: "2023-10-09" },
+      { name: { tr: "Mikroservis Mimarileri", en: "Microservice Architectures" }, date: "2023-10-10" },
+      { name: { tr: "Java", en: "Java" }, date: "2023-10-14" },
+      { name: { tr: "Spring", en: "Spring" }, date: "2023-10-15" },
+    ],
   },
 ];
 
-export const skills: { label: L; items: string[] }[] = [
-  { label: { tr: "Programlama dilleri", en: "Languages" }, items: ["Kotlin", "TypeScript", "Python", "Java", "Dart", "SQL"] },
+export interface StackItem {
+  name: string;
+  icon?: string;
+}
+
+// Yalnız profil-gercekleri §6'da kanıtı olan teknolojiler.
+export const stack: { label: L; items: StackItem[] }[] = [
+  {
+    label: { tr: "Diller", en: "Languages" },
+    items: [
+      { name: "Kotlin", icon: "si:kotlin" },
+      { name: "TypeScript", icon: "si:typescript" },
+      { name: "Python", icon: "si:python" },
+      { name: "Java", icon: "si:openjdk" },
+      { name: "Dart", icon: "si:dart" },
+      { name: "SQL", icon: "lucide:database" },
+    ],
+  },
   {
     label: { tr: "Mobil", en: "Mobile" },
-    items: ["Android", "Jetpack Compose", "Material 3", "Hilt", "Retrofit", "Coroutines", "MVVM", "Flutter"],
+    items: [
+      { name: "Android", icon: "si:android" },
+      { name: "Jetpack Compose", icon: "si:jetpackcompose" },
+      { name: "Material 3", icon: "si:materialdesign" },
+      { name: "Hilt" },
+      { name: "Retrofit" },
+      { name: "Coroutines" },
+      { name: "MVVM" },
+      { name: "Firebase Cloud Messaging", icon: "si:firebase" },
+      { name: "Flutter", icon: "si:flutter" },
+    ],
   },
   {
-    label: { tr: "Web ve backend", en: "Web and backend" },
-    items: ["Next.js", "React", "Tailwind CSS", "Material UI", "FastAPI", "Django REST Framework", "Supabase", "REST API"],
+    label: { tr: "Web", en: "Web" },
+    items: [
+      { name: "Next.js", icon: "si:nextdotjs" },
+      { name: "React", icon: "si:react" },
+      { name: "Tailwind CSS", icon: "si:tailwindcss" },
+      { name: "Material UI", icon: "si:mui" },
+    ],
   },
   {
-    label: { tr: "Veri, test ve araçlar", en: "Data, testing and tools" },
-    items: ["PostgreSQL", "MongoDB", "Redis", "YOLO", "Vitest", "Playwright", "pytest", "Docker", "GitHub Actions", "Git", "Figma"],
+    label: { tr: "Backend ve veri", en: "Backend and data" },
+    items: [
+      { name: "FastAPI", icon: "si:fastapi" },
+      { name: "Django REST Framework", icon: "si:django" },
+      { name: "Supabase", icon: "si:supabase" },
+      { name: "REST API" },
+      { name: "PostgreSQL", icon: "si:postgresql" },
+      { name: "MongoDB", icon: "si:mongodb" },
+      { name: "Redis", icon: "si:redis" },
+    ],
+  },
+  {
+    label: { tr: "Test ve araçlar", en: "Testing and tools" },
+    items: [
+      { name: "Vitest", icon: "si:vitest" },
+      { name: "Playwright", icon: "si:playwright" },
+      { name: "pytest", icon: "si:pytest" },
+      { name: "Docker", icon: "si:docker" },
+      { name: "GitHub Actions", icon: "si:githubactions" },
+      { name: "Git", icon: "si:git" },
+      { name: "Figma", icon: "si:figma" },
+      { name: "YOLO", icon: "si:ultralytics" },
+      { name: "Claude Code", icon: "si:claude" },
+    ],
   },
 ];
 
 export const spokenLanguages: L = {
   tr: "Türkçe (anadil), İngilizce (B2)",
   en: "Turkish (native), English (B2)",
+};
+
+export const projectIcons: Record<string, string> = {
+  cinemention: "lucide:clapperboard",
+  randevumonline: "lucide:messages-square",
+  ayika: "lucide:hand-heart",
+  "montanha-viva": "lucide:mountain-snow",
 };
 
 export const cvPdf: Record<Lang, string> = {
