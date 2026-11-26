@@ -75,11 +75,10 @@ function duration(start: string, end: string | null) {
                     <Icon name="lucide:chevrons-up-down" class="chev-closed mt-1 size-4 shrink-0 text-muted-foreground" />
                     <Icon name="lucide:chevrons-down-up" class="chev-open mt-1 size-4 shrink-0 text-muted-foreground" />
                   </div>
-                  <p class="relative z-1 flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground tabular-nums">
+                  <p class="meta-sep relative z-1 ml-9 text-sm text-muted-foreground tabular-nums">
                     {job.type && (
                       <>
                         <span>{job.type[lang]}</span>
-                        <span class="h-3.5 w-px bg-line" aria-hidden="true" />
                       </>
                     )}
                     <span class="flex items-center gap-0.5">
@@ -87,7 +86,6 @@ function duration(start: string, end: string | null) {
                       <span class="font-mono"> — </span>
                       {job.end ? formatMonth(job.end, lang, tr("cv.present")) : <Icon name="lucide:infinity" class="size-4" label={tr("cv.present")} />}
                     </span>
-                    <span class="h-3.5 w-px bg-line" aria-hidden="true" />
                     <span>{duration(job.start, job.end)}</span>
                   </p>
                 </summary>

@@ -13,8 +13,7 @@ interface Props {
 }
 const { lang, expanded = false } = Astro.props;
 const tr = t(lang);
-const meta = "flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground tabular-nums";
-const bar = "h-3.5 w-px bg-line";
+const meta = "meta-sep ml-9 text-sm text-muted-foreground tabular-nums";
 ---
 
 <Panel id="education" title={tr("cv.education")}>
@@ -37,11 +36,8 @@ const bar = "h-3.5 w-px bg-line";
             </div>
             <p class:list={[meta, "relative z-1"]}>
               <span>{formatMonth(e.start, lang, tr("cv.present"))} <span class="font-mono">—</span> {formatMonth(e.end, lang, tr("cv.present"))}</span>
-              <span class={bar} aria-hidden="true" />
               <span>{e.degree[lang]}</span>
-              <span class={bar} aria-hidden="true" />
               <span>{e.field[lang]}</span>
-              <span class={bar} aria-hidden="true" />
               <span>{e.location[lang]}</span>
             </p>
           </>
@@ -90,18 +86,16 @@ const bar = "h-3.5 w-px bg-line";
     certifications.map((c) => (
       <details class="border-b border-line last:border-b-0" open={expanded}>
         <summary class="flex items-stretch outline-none transition-colors hover:bg-accent-muted focus-visible:bg-accent-muted">
-          <span class="icon-tile mx-4 self-center">
+          <span class="icon-tile mx-4 self-center max-sm:hidden">
             <Icon name="lucide:award" class="size-3.5" />
           </span>
-          <div class="flex min-w-0 flex-1 items-start gap-2 border-l border-dashed border-line p-4">
+          <div class="flex min-w-0 flex-1 items-start gap-2 border-dashed border-line p-4 sm:border-l">
             <div class="min-w-0 flex-1">
               <h3 class="mb-1 leading-snug font-medium text-balance">{c.title}</h3>
-              <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground tabular-nums">
+              <p class="meta-sep text-sm text-muted-foreground tabular-nums">
                 <span class="tag">{tr("cv.certificate")}</span>
                 <span>@{c.issuer}</span>
-                <span class={bar} aria-hidden="true" />
                 <span>{formatMonth(c.date, lang, "")}</span>
-                <span class={bar} aria-hidden="true" />
                 <span>{c.format[lang]}</span>
               </p>
             </div>

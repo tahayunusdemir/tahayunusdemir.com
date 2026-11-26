@@ -27,17 +27,16 @@ const projects = await getProjects(lang);
         <div class="relative border-b border-line last:border-b-0">
           <details open={expanded || i === 0}>
             <summary class="flex items-stretch outline-none transition-colors hover:bg-accent-muted focus-visible:bg-accent-muted">
-              <span class="icon-tile mx-4 self-center">
+              <span class="icon-tile mx-4 self-center max-sm:hidden">
                 <Icon name={projectIcons[slug] ?? "lucide:box"} class="size-3.5" />
               </span>
-              <div class="flex min-w-0 flex-1 items-start gap-2 border-l border-dashed border-line p-4">
+              <div class="flex min-w-0 flex-1 items-start gap-2 border-dashed border-line p-4 sm:border-l">
                 <div class="min-w-0 flex-1 pr-8">
                   <h3 class="mb-1 leading-snug font-medium text-balance">{d.title}</h3>
-                  <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground tabular-nums">
+                  <p class="meta-sep text-sm text-muted-foreground tabular-nums">
                     <span>{d.period}</span>
                     {d.status && (
                       <>
-                        <span class="h-3.5 w-px bg-line" aria-hidden="true" />
                         <span>{d.status}</span>
                       </>
                     )}

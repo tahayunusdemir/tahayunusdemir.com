@@ -241,6 +241,13 @@ html:not(.js) .reveal {
   filter: none;
 }
 
+/* Ayraçlı meta satırı: ayraç her öğenin solunda; satır başına düşen ayraç kırpılır. */
+.meta-sep { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; overflow: hidden; }
+.meta-sep > * { position: relative; }
+.meta-sep > *::before { content: ""; position: absolute; top: 50%; left: -0.5rem; width: 1px; height: 0.875rem; background: var(--line); transform: translate(-50%, -50%); }
+.meta-sep > .tag { margin-right: -0.5rem; }
+.meta-sep > .tag + *::before { display: none; }
+
 /* Kapak çizimi */
 .draw :is(path, rect, line, circle) {
   stroke-dasharray: 900;
