@@ -11,7 +11,9 @@
   },
   // Alan adı Cloudflare'de olduğu için DNS kaydı ve sertifika deploy sırasında otomatik oluşur.
   "routes": [
-    { "pattern": "tahayunusdemir.com", "custom_domain": true }
+    { "pattern": "tahayunusdemir.com", "custom_domain": true },
+    // www de aynı siteyi sunar; canonical etiketi kök alan adını gösterdiği için çift içerik sayılmaz.
+    { "pattern": "www.tahayunusdemir.com", "custom_domain": true }
   ],
   "workers_dev": true,
   "preview_urls": true,

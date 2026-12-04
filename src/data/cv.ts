@@ -1,4 +1,4 @@
-// Tek doğruluk kaynağı: whoami/cv/genel/Taha_Yunus_Demir_CV_{TR,EN}.yaml (07.11.2026).
+// Tek doğruluk kaynağı: whoami/cv/genel/Taha_Yunus_Demir_CV_{TR,EN}.yaml (04.12.2026, LinkedIn denetimi sonrası).
 // Buradaki her olgu whoami/.claude/skills/cv-hazirla/references/profil-gercekleri.md ile doğrulandı.
 // Telefon numarası bilerek sitede yok.
 import type { Lang } from "@/consts";
@@ -49,16 +49,16 @@ export const experience: Experience[] = [
     end: null,
     highlights: {
       tr: [
-        "Film keşfi odaklı sosyal platformu kurdum ve tek başıma geliştiriyorum: Next.js web uygulaması yayında ve 30+ kullanıcıya ulaştı, Kotlin Android uygulaması kapalı testte.",
-        "Kaydırmalı öneri, zevk eşleşmesi, kulüpler ve mesajlaşma dahil 140+ web sayfasını Next.js, React ve TypeScript ile yazıyorum; Türkçe ve İngilizce dil desteğini ve PWA kurulumunu tamamladım.",
-        "Android uygulamasını (Kotlin, Jetpack Compose, Hilt) 25 Gradle modülüne ayırdım; Google ile giriş ve Firebase bildirimlerini entegre ettim, 119 Kotlin test dosyasıyla (Robolectric, Roborazzi) test altına aldım.",
-        "Veritabanını 160 sürümlü SQL migration ile tasarladım; Vitest ve Playwright testlerini, Docker derlemesini ve GitHub Actions CI hattını yapılandırdım.",
+        "Film keşfi odaklı sosyal platformu başlattım ve tek geliştiricisiyim. 30+ kullanıcıyla yayındaki Next.js web uygulaması ile kapalı testteki Kotlin Android uygulaması aynı Supabase (PostgreSQL) altyapısını kullanıyor.",
+        "Kaydırmalı öneri, zevk eşleşmesi, kulüpler ve mesajlaşma gibi özellikleri Next.js, React ve TypeScript ile geliştiriyorum. Uygulama Türkçe ve İngilizce destekliyor ve PWA olarak kurulabiliyor.",
+        "Android uygulamasını (Kotlin, Jetpack Compose, Hilt) özellik ve çekirdek modüllerine ayırdım, Google ile girişi ve Firebase bildirimlerini kurdum, ekranları Roborazzi ile test ediyorum.",
+        "Veritabanı şemasını sürümlü SQL migration'larla tutuyorum ve her pull request'te lint, Vitest, Playwright ve Docker derlemesi çalıştıran GitHub Actions hattını yapılandırdım.",
       ],
       en: [
-        "Founded and solely develop a film discovery social platform: Next.js web app live with 30+ users, Kotlin Android app in closed testing, one Supabase (PostgreSQL) backend.",
-        "Implemented 140+ web pages in Next.js, React and TypeScript, including swipe recommendations, taste matching, clubs and messaging, with Turkish and English localization and PWA support.",
-        "Structured the Android app (Kotlin, Jetpack Compose, Hilt) into 25 Gradle modules with Google sign in, Firebase push notifications and 119 Kotlin test files (Robolectric, Roborazzi screenshot tests).",
-        "Designed the database across 160 versioned SQL migrations and set up unit tests (Vitest), end to end tests (Playwright), Docker builds and GitHub Actions CI.",
+        "Founded a film discovery social platform as its only developer. The Next.js web app, live with 30+ users, and the Kotlin Android app, now in closed testing, share one Supabase (PostgreSQL) backend.",
+        "Ship features such as swipe recommendations, taste matching, clubs and messaging in Next.js, React and TypeScript, with Turkish and English localization and PWA support.",
+        "Split the Android app (Kotlin, Jetpack Compose, Hilt) into feature and core modules, integrated Google sign-in and Firebase push notifications, and cover screens with Roborazzi screenshot tests.",
+        "Manage the database schema through versioned SQL migrations and maintain a GitHub Actions pipeline that runs linting, Vitest, Playwright end-to-end tests and a Docker build on every pull request.",
       ],
     },
     stack: ["Kotlin", "Jetpack Compose", "Hilt", "Next.js", "TypeScript", "Supabase", "PostgreSQL"],
@@ -75,16 +75,16 @@ export const experience: Experience[] = [
     end: "2026-06",
     highlights: {
       tr: [
-        "Şirketin randevu ürünü RandevumOnline'da canlıda olan, 6 ekranlı, uçtan uca şifreli WhatsApp Flows formuyla randevu alan çok kiracılı mesajlaşma servisini geliştirdim (Python, FastAPI, MongoDB).",
-        "Çalışma saati, izin, çakışma ve oda durumundan boş saatleri hesaplayan müsaitlik modülünü yazdım.",
-        "İşletme verisiyle yanıt veren, randevu oluşturan ve gerekirse personele aktaran Instagram yapay zekâ asistanı ekledim (Groq).",
-        "RandevumOnline'da canlıda olan konumlu mesai takip sistemini oluşturdum: haritada iş alanı tanımlanan Next.js paneli, ön plan servisiyle konum gönderen Kotlin ve Jetpack Compose uygulaması, anlık bildirimler.",
+        "Şirketin randevu ürünü RandevumOnline'da canlıda kullanılan ve müşterilerin uçtan uca şifreli WhatsApp Flows formlarıyla randevu almasını sağlayan çok kiracılı mesajlaşma servisini Python, FastAPI ve MongoDB ile yazdım.",
+        "Çalışma saati, izin, randevu ve oda durumuna göre yalnız boş saatleri gösteren müsaitlik modülünü tasarladım.",
+        "İşletmenin kendi verisiyle yanıt veren, randevu oluşturup iptal edebilen ve çözemediği konuyu personele aktaran Instagram yapay zekâ asistanını Groq ve araç çağırma (tool calling) ile ekledim.",
+        "Haritadan iş alanı tanımlanan Next.js paneli ve ön plan servisiyle konum gönderen Kotlin uygulamasından oluşan, canlıda kullanılan konumlu mesai takip sistemini oluşturdum.",
       ],
       en: [
-        "Built a multi tenant messaging service (Python, FastAPI, MongoDB), live in the booking product RandevumOnline, that takes appointments through a 6 screen, end to end encrypted WhatsApp Flows form.",
-        "Wrote the availability engine that computes open slots from working hours, staff leave, bookings and rooms.",
-        "Added an Instagram DM assistant (Groq, tool calling) that answers from business data, books appointments and hands off to staff.",
-        "Developed a geofenced attendance system, live in RandevumOnline, with a Next.js map panel, a Kotlin and Jetpack Compose app reporting location from a foreground service, and push alerts.",
+        "Built a multi-tenant messaging service in Python, FastAPI and MongoDB, live in the booking product RandevumOnline, that lets customers book through end-to-end encrypted WhatsApp Flows forms.",
+        "Wrote the availability engine (working hours, staff leave, bookings, rooms) so customers only see free slots.",
+        "Added an Instagram DM assistant (Groq LLM, tool calling) that answers from the business's own data, books and cancels appointments, and hands off to staff when it cannot help.",
+        "Created a geofenced attendance system, also live, made up of a Next.js map panel, a Kotlin and Jetpack Compose app that reports location from a foreground service, and push alerts.",
       ],
     },
     stack: ["Python", "FastAPI", "MongoDB", "Next.js", "Kotlin", "Jetpack Compose"],
@@ -100,10 +100,10 @@ export const experience: Experience[] = [
     end: "2024-09",
     highlights: {
       tr: [
-        "Şirket içi görev takip uygulamasını Kotlin, Jetpack Compose, MVVM ve Hilt ile kodladım; görev, durum, sorumlu, mesajlaşma ve profil ekranlarını Retrofit ile şirket servislerine bağladım.",
+        "Şirket içi görev takip uygulamasını Kotlin, Jetpack Compose, MVVM ve Hilt ile kodladım. Görev, durum, sorumlu, mesajlaşma ve profil ekranlarını Retrofit ile şirketin REST servislerine bağladım.",
       ],
       en: [
-        "Built an internal task tracking Android app (Kotlin, Jetpack Compose, MVVM, Hilt) with task, status, assignee, messaging and profile screens, connected to company REST services via Retrofit.",
+        "Implemented an internal task-tracking Android app (Kotlin, Jetpack Compose, MVVM, Hilt) with task, status, assignee, messaging and profile screens, connected to the company's REST services via Retrofit.",
       ],
     },
     stack: ["Kotlin", "Jetpack Compose", "MVVM", "Hilt", "Retrofit"],
@@ -126,12 +126,12 @@ export const cvProjects: CvProject[] = [
     end: "2025-06",
     highlights: {
       tr: [
-        "100+ kullanıcıya göre tasarlanan TÜBİTAK destekli yardım sisteminde üç kişilik ekibi yönettim; sonuç raporu kabul edildi.",
-        "Django REST Framework ve PostgreSQL API üzerine React ve TypeScript yönetim panelini, 81 ildeki yardım noktalarını haritada gösteren Flutter uygulamasını hazırladım.",
+        "TÜBİTAK destekli acil yardım sisteminde üç kişilik ekibi yönettim ve sonuç raporu kabul edildi.",
+        "Django REST Framework ve PostgreSQL üzerinde çalışan React ve TypeScript yönetim panelini ve 81 ildeki yardım noktalarını haritada gösterip GPS ile en yakınını bulan Flutter uygulamasını hazırladım.",
       ],
       en: [
-        "Led a three student team on a TÜBİTAK supported disaster response system designed for 100+ users, completed with its final report accepted.",
-        "Built the React and TypeScript admin panel on a Django REST Framework and PostgreSQL API, and a Flutter app mapping aid points in all 81 provinces with GPS nearest point search.",
+        "Led a three-student team on a TÜBİTAK-supported emergency aid system through to an accepted final report.",
+        "Developed the React and TypeScript admin panel on a Django REST Framework and PostgreSQL API, and a Flutter app that maps aid points in all 81 provinces and finds the nearest one by GPS.",
       ],
     },
   },
